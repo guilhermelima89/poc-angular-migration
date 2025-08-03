@@ -39,25 +39,12 @@ export const appRoutes: Routes = [
 ];
 ```
 
-# app.config
+# app.config.ts
 
 ```typescript
 export const appConfig: ApplicationConfig = {
   providers: [provideHttpClient(), provideRouter(appRoutes, withPreloading(PreloadAllModules), withInMemoryScrolling({ scrollPositionRestoration: "enabled" }))],
 };
-```
-
-# app.component
-
-```typescript
-@Component({
-  selector: "app-root",
-  templateUrl: "./app.component.html",
-  imports: [RouterOutlet],
-})
-export class AppComponent {
-  protected readonly title = signal("produto-app");
-}
 ```
 
 # main.ts

@@ -24,10 +24,7 @@ export class CriarComponent {
   }
 
   salvar(): void {
-    this.produtoService.criar(this.form.value).subscribe(
-      () => this.router.navigate(['/produtos']),
-
-      (err) => console.error('Erro ao criar produto', err)
-    );
+    this.produtoService.criar(this.form.value).subscribe();
+    this.router.navigate(['/produtos']);
   }
 }

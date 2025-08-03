@@ -33,8 +33,7 @@ export class EditarComponent implements OnInit {
   }
 
   salvar(): void {
-    this.produtoService.editar(this.form.value).subscribe(() => {
-      this.router.navigate(['/produtos']);
-    });
+    this.produtoService.editar(this.form.value).subscribe(() => {});
+    this.router.navigate(['/produtos']);
   }
 }
