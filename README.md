@@ -1,59 +1,62 @@
-# ProdutoApp
+https://angular.dev/reference/migrations
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.0.
+ng generate @angular/core:control-flow
+ng generate @angular/core:standalone
 
-## Development server
+# produto.routes.ts
 
-To start a local development server, run:
-
-```bash
-ng serve
+```typescript
+export default [
+  { path: "", component: ListagemComponent },
+  { path: "novo", component: CriarComponent },
+  { path: "editar/:id", component: EditarComponent },
+  { path: "detalhe/:id", component: DetalheComponent },
+] as Routes;
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+# app.routes.ts
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```typescript
+export const appRoutes: Routes = [
+  {
+    path: "produtos",
+    loadChildren: () => import("./produto/produto.routes"),
+  },
+  {
+    path: "",
+    redirectTo: "produtos",
+    pathMatch: "full",
+  },
+  {
+    path: "**",
+    redirectTo: "produtos",
+  },
+];
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+# app.config
 
-```bash
-ng generate --help
+```typescript
+export const appConfig: ApplicationConfig = {
+  providers: [provideHttpClient(), provideRouter(appRoutes, withPreloading(PreloadAllModules), withInMemoryScrolling({ scrollPositionRestoration: "enabled" }))],
+};
 ```
 
-## Building
+# app.component
 
-To build the project run:
-
-```bash
-ng build
+```typescript
+@Component({
+  selector: "app-root",
+  templateUrl: "./app.component.html",
+  imports: [RouterOutlet],
+})
+export class AppComponent {
+  protected readonly title = signal("produto-app");
+}
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+# main.ts
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```typescript
+bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
