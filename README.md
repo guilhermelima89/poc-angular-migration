@@ -1,6 +1,11 @@
 https://angular.dev/reference/migrations
 
+# directive
+
 ng generate @angular/core:control-flow
+
+# standalone
+
 ng generate @angular/core:standalone
 
 # produto.routes.ts
