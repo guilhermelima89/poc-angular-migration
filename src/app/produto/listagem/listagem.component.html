@@ -1,16 +1,18 @@
 <h2>Produtos</h2>
 <button (click)="novoProduto()">Novo Produto</button>
 <ul>
-  <ul *ngIf="produtos.length > 0">
-    QUANTIDADE DE PRODUTOS:
-    {{
-      produtos.length
-    }}
-  </ul>
-  <li *ngFor="let produto of produtos">
-    {{ produto.nome }} - R$ {{ produto.preco }}
-    <button (click)="verProduto(produto.id)">Ver</button>
-    <button (click)="editarProduto(produto.id)">Editar</button>
-    <button (click)="excluir(produto.id)">Excluir</button>
-  </li>
+  <ng-container>
+    <li *ngFor="let produto of produtos">
+      {{ produto.nome }} - R$ {{ produto.preco }}
+      <button (click)="verProduto(produto.id)">Ver</button>
+      <button (click)="editarProduto(produto.id)">Editar</button>
+      <button (click)="excluir(produto.id)">Excluir</button>
+    </li>
+  </ng-container>
 </ul>
+<ng-container *ngIf="produtos.length > 2; else semProdutos">
+  <li>QUANTIDADE DE PRODUTOS: {{ produtos.length }}</li>
+</ng-container>
+<ng-template #semProdutos>
+  <p>Poucos produtos.</p>
+</ng-template>
