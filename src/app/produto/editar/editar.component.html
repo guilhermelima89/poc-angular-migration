@@ -1,0 +1,7 @@
+<h2>Editar Produto</h2>
+<form [formGroup]="form" (ngSubmit)="salvar()">
+  <input formControlName="nome" placeholder="Nome" />
+  <input formControlName="preco" placeholder="Preço" type="number" />
+  <textarea formControlName="descricao" placeholder="Descrição"></textarea>
+  <button type="submit">Salvar</button>
+</form>
